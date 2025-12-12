@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather</title>
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #4e73df, #36b9cc);
+        font-family: Poppins, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .box {
+        width: 380px;
+        background: white;
+        padding: 25px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    input {
+        width: 90%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #aaa;
+        margin-bottom: 10px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4e73df;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    .result {
+        margin-top: 15px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Weather Checker</h2>
+
+    <input type="text" id="city" placeholder="Enter City Name">
+
+    <button onclick="getWeather()">Get Temperature</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const API_KEY = "YOUR_API_KEY_HERE";
+
+function getWeather() {
+    const name = document.getElementById("city").value;
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${name}&appid=${API_KEY}&units=metric`)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("result").innerHTML =
+                `🌡 Temperature: ${data.main.temp} °C`;
+        })
+        .catch(() => {
+            document.getElementById("result").innerHTML = "❌ Invalid city!";
+        });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #4e73df, #36b9cc);
+        font-family: 'Poppins', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .box {
+        width: 350px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        animation: fade 0.9s;
+    }
+    @keyframes fade {
+        from {opacity:0; transform:translateY(-20px);}
+        to {opacity:1; transform:translateY(0);}
+    }
+    input {
+        width: 90%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #aaa;
+        border-radius: 10px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #4e73df;
+        color: white;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #2d4fc8;
+    }
+</style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Login</h2>
+
+    <input type="text" id="user" placeholder="Enter Username">
+    <input type="password" id="pass" placeholder="Enter Password">
+
+    <button onclick="location.href='index.html'">Login</button>
+</div>
+</body>
+</html>

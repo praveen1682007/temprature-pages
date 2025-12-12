@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trending</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #f4f7ff;
+        font-family: Poppins, sans-serif;
+    }
+    h1 {
+        text-align: center;
+        margin: 20px;
+    }
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        transition: .3s;
+    }
+    .card:hover {
+        transform: scale(1.05);
+    }
+    .title {
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 17px;
+    }
+    .summary {
+        color: #444;
+        margin-bottom: 10px;
+    }
+    .link {
+        color: #36b9cc;
+        text-decoration: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Trending Now</h1>
+
+<div class="container" id="box"></div>
+
+<script>
+const data = [
+  {title:"GitHub AI Tools", summary:"AI agents & generative tools trending.", link:"https://github.com/trending"},
+  {title:"Google India Trends", summary:"Top searches this month.", link:"https://trends.google.com"},
+  {title:"YouTube Trending", summary:"Top viral videos trending now.", link:"https://youtube.com/feed/trending"},
+  {title:"Exploding Topics", summary:"New rising products & ideas.", link:"https://explodingtopics.com"}
+];
+
+function load() {
+    let box = document.getElementById("box");
+    data.forEach(item => {
+        box.innerHTML += `
+            <div class="card">
+                <div class="title">${item.title}</div>
+                <div class="summary">${item.summary}</div>
+                <a href="${item.link}" target="_blank" class="link">View Source →</a>
+            </div>
+        `;
+    });
+}
+
+load();
+</script>
+
+</body>
+</html>
